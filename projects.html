@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capstones &amp; Certificates — Gargi Bera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #f8f5f5;
+      --blush: #f2d7d9;
+      --blush-soft: #f6e6e7;
+      --ink: #2b2929;
+      --muted: #5e5a5a;
+      --line: #3d3939;
+      --card-dark: #2c2a2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 15%, var(--blush) 0%, transparent 42%),
+        radial-gradient(circle at 12% 55%, var(--blush-soft) 0%, transparent 42%),
+        radial-gradient(circle at 75% 88%, var(--blush) 0%, transparent 40%),
+        var(--bg-base);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 28px 48px;
+    }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 12px 0;
+    }
+    .bar a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .bar a:hover { border-bottom-color: var(--ink); }
+    .bar-nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .bar-nav a.active {
+      font-weight: 600;
+      border-bottom: 1px solid var(--ink);
+    }
+    hr.rule {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+    .section { padding: 56px 0; }
+    h1.serif-title, h2.serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.0;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .lead {
+      max-width: 680px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .card .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .btn-dark {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--card-dark);
+      color: #f8f5f5;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+    .btn-dark:hover { opacity: 0.88; }
+
+    /* Assignments Grid */
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .assignment-card {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(61, 57, 57, 0.55);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .assignment-card .code {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .assignment-card h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .assignment-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Certificates clean editorial list */
+    .cert-list {
+      border-top: 1px solid var(--line);
+    }
+    .cert-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 18px 4px;
+      border-bottom: 1px solid rgba(61, 57, 57, 0.35);
+      align-items: center;
+    }
+    .cert-row strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .cert-row span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .cert-badge {
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .cert-badge:hover {
+      background: var(--card-dark);
+      color: #f8f5f5;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .contact-tile {
+      background: var(--card-dark);
+      color: #f8f5f5;
+      border-radius: 20px;
+      padding: 22px;
+      text-decoration: none;
+      display: block;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .contact-tile:hover { transform: translateY(-2px); opacity: 0.92; }
+    .contact-tile small {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4cece;
+      margin-bottom: 6px;
+    }
+    .contact-tile strong {
+      font-size: 0.92rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    @media (max-width: 760px) {
+      .card-grid, .assignment-grid, .contact-grid { grid-template-columns: 1fr; }
+      .cert-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header Bar -->
+    <div class="bar">
+      <span>Gargi Bera</span>
+      <nav class="bar-nav">
+        <a href="index.html">Overview</a>
+        <a href="projects.html" class="active">Capstones &amp; Certs</a>
+      </nav>
+      <a href="mailto:gargibera6@gmail.com">gargibera6@gmail.com</a>
+    </div>
+    <hr class="rule" />
+
+    <!-- Featured Capstone Papers -->
+    <section class="section">
+      <h1 class="serif-title">Capstone Papers</h1>
+      <p class="lead">Deployed research and impact projects from the FlyRank AI Internship (July 2026 cohort), backed by reproducible notebooks in <code>Gargix06/flyrank-ml-internship_1</code>.</p>
+      <div class="card-grid">
+        <article class="card">
+          <div>
+            <div class="tag">ML-CAP-01 &middot; Machine Learning Track</div>
+            <h3>CTR &amp; Engagement Opportunity Scoring</h3>
+            <p>A time-aware tabular ML pipeline on search performance data that compares a position-binned empirical baseline against HistGradientBoostingRegressor to prioritize pages for metadata and content review.</p>
+          </div>
+          <a class="btn-dark" href="https://gargix06.github.io/flyrank-capstone-paper-ml/" target="_blank" rel="noopener">Open Live Paper &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="tag">Impact Project &middot; General AI Fluency</div>
+            <h3>Structured AI Workflow Integration</h3>
+            <p>Documents a 12-task personal workflow audit (FL-01), a custom-configured Claude Project workspace, and measurable redesigns across Python debugging, metric interpretation, and GitHub documentation.</p>
+          </div>
+          <a class="btn-dark" href="https://gargix06.github.io/flyrank-capstone-paper-ai/" target="_blank" rel="noopener">Open Live Project &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Internship Assignments & What They Taught Me -->
+    <section class="section">
+      <h2 class="serif-title">Key Assignments</h2>
+      <p class="lead">Each weekly assignment built the habits behind my capstone—turning messy data and vague questions into clean, honest, reproducible work.</p>
+      <div class="assignment-grid">
+        <div class="assignment-card">
+          <div class="code">ML-01 &amp; ML-02</div>
+          <h4>Research Framing</h4>
+          <p>Turned open-ended search questions into a clear, testable problem statement and reproducible notebook setup—helping me focus on decisions that actually matter before modeling.</p>
+        </div>
+        <div class="assignment-card">
+          <div class="code">ML-03 &amp; ML-04</div>
+          <h4>Data Contracts &amp; Splits</h4>
+          <p>Mapped out table schemas, exclusions, and time-aware validation rules—teaching me how to keep data public-safe and avoid target leakage from day one.</p>
+        </div>
+        <div class="assignment-card">
+          <div class="code">FL-01</div>
+          <h4>AI Workflow Audit</h4>
+          <p>Audited 12 recurring study and internship tasks to decide what to automate, what to collaborate on, and what to keep human-owned—cutting debugging and doc overhead.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Verified Certifications -->
+    <section class="section">
+      <h2 class="serif-title">Certifications</h2>
+      <p class="lead">Verified Claude Academy course completion badges earned in December 2026.</p>
+      <div class="cert-list">
+        <div class="cert-row">
+          <div>
+            <strong>Claude Code 101</strong>
+            <span>Claude Academy &middot; Issued December 24, 2026</span>
+          </div>
+          <a class="cert-badge" href="https://academy.claude.com/verify/f34ddbdcf624b43aa1787bb4fc11e121" target="_blank" rel="noopener">Verify Badge &rarr;</a>
+        </div>
+        <div class="cert-row">
+          <div>
+            <strong>AI Fluency for Builders</strong>
+            <span>Claude Academy &middot; Issued December 23, 2026</span>
+          </div>
+          <a class="cert-badge" href="https://academy.claude.com/verify/f3a30267454889047455d815e180ef59" target="_blank" rel="noopener">Verify Badge &rarr;</a>
+        </div>
+        <div class="cert-row">
+          <div>
+            <strong>Introduction to Claude Cowork</strong>
+            <span>Claude Academy &middot; Issued December 5, 2026</span>
+          </div>
+          <a class="cert-badge" href="https://academy.claude.com/verify/25b0c6f5686601ede15d4dc47008b99f" target="_blank" rel="noopener">Verify Badge &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Contact -->
+    <section class="section">
+      <h2 class="serif-title">Get In Touch</h2>
+      <div class="contact-grid">
+        <a class="contact-tile" href="mailto:gargibera6@gmail.com">
+          <small>Email</small>
+          <strong>gargibera6@gmail.com</strong>
+        </a>
+        <a class="contact-tile" href="https://github.com/Gargix06" target="_blank" rel="noopener">
+          <small>GitHub</small>
+          <strong>github.com/Gargix06</strong>
+        </a>
+        <a class="contact-tile" href="https://www.linkedin.com/in/gargi-bera-0655ab350" target="_blank" rel="noopener">
+          <small>LinkedIn</small>
+          <strong>gargi-bera-0655ab350</strong>
+        </a>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Footer Bar -->
+    <div class="bar">
+      <span>Gargi Bera &middot; Kolkata, India</span>
+      <div class="bar-nav">
+        <a href="index.html">Overview</a>
+        <a href="https://github.com/Gargix06/flyrank-ml-internship_1" target="_blank" rel="noopener">Internship Repo</a>
+      </div>
+      <a href="mailto:gargibera6@gmail.com">gargibera6@gmail.com</a>
+    </div>
+  </div>
+</body>
+</html>
